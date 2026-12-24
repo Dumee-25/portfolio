@@ -1,0 +1,195 @@
+%======================================================================
+% Academic CV. Source of public/Dumindu-Kumarapeli-CV-Academic.pdf.
+% Compile with pdflatex, then copy the PDF to public/:
+%   pdflatex -output-directory=<tmp> cv/Dumindu-Kumarapeli-CV-Academic.tex
+%======================================================================
+\documentclass[a4paper,11pt]{article}
+
+\IfFileExists{cmap.sty}{\usepackage{cmap}}{} % glyphtounicode below covers it when absent
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx} % Times, as in the earlier PDFs
+\usepackage[top=0.75in,bottom=0.7in,left=0.8in,right=0.8in,headheight=14pt,headsep=10pt]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[R]{\small Kumarapeli, p.~\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\raggedbottom
+\raggedright
+
+\titleformat{\section}
+  {\normalsize\bfseries}
+  {}{0em}{}[\vspace{-0.6em}\rule{\textwidth}{0.5pt}]
+\titlespacing{\section}{0pt}{9pt}{4pt}
+
+\newcommand{\lrline}[2]{%
+  \par\noindent\hbox to \linewidth{#1\hfil #2}\par
+}
+\newcommand{\entry}[4]{%
+  \vspace{2pt}
+  \lrline{\textbf{#1}}{#2}
+  \lrline{\textit{\small #3}}{\textit{\small #4}}
+}
+\newcommand{\project}[3]{%
+  \vspace{3pt}
+  \lrline{\textbf{#1} $\vert$ \small\textit{#2}}{\small #3}
+}
+
+\newenvironment{bullets}
+  {\begin{itemize}[leftmargin=1.3em,topsep=1pt,itemsep=2pt,parsep=0pt,label=\textbullet]\small}
+  {\end{itemize}\vspace{1pt}}
+
+%==============================================================================
+\begin{document}
+\thispagestyle{empty}
+
+\begin{center}
+  {\LARGE\bfseries Dumindu Kumarapeli}\\[3pt]
+  \small +94 76 085 8628 $\vert$ \href{mailto:duminduku.25@gmail.com}{duminduku.25@gmail.com} $\vert$ Colombo, Sri Lanka\\
+  \small \href{https://www.linkedin.com/in/dumindu-kumarapeli-7a4636309}{linkedin.com/in/dumindu-kumarapeli-7a4636309} $\vert$
+  \href{https://github.com/Dumee-25}{github.com/Dumee-25} $\vert$
+  \href{https://portfolio.kadpkumarapeli.workers.dev}{portfolio.kadpkumarapeli.workers.dev}
+\end{center}
+
+\section{Research Interests}
+
+{\small Evaluation and calibration of machine learning models; models that combine mechanistic equations with learned
+components; privacy in LLM-based data analysis.\par}
+
+\section{Education}
+
+\entry
+  {NSBM Green University}{Sri Lanka}
+  {BSc (Hons) Data Science, currently Year 3}{2025 -- Expected Dec 2028}
+\begin{bullets}
+  \item GPA 3.85/4.00.
+\end{bullets}
+
+\section{Publications}
+
+{\small\textbf{Conference and symposium proceedings}\par}
+\begin{bullets}
+  \item \textbf{D. Kumarapeli} and H. Weerasinghe, ``Privacy-preserving automated exploratory data analysis using
+        deterministic summarization and local large language models,'' in \textit{Proc. NSBM Student Research Symposium
+        on Innovation Technology (NSRSIT)}, 2026, pp.~146--150. \textbf{Best Overall Research}, session award.
+\end{bullets}
+
+{\small\textbf{Published abstracts}\par}
+\begin{bullets}
+  \item H. Weerasinghe and \textbf{D. Kumarapeli}, ``Timescale separation and model reduction in operational dengue
+        forecasting,'' in \textit{Proc. Int. Conf. Computational and Mathematical Modelling (ICCMM)}, University of
+        Colombo, 2026, p.~81.
+\end{bullets}
+
+{\small\textbf{In preparation}\par}
+\begin{bullets}
+  \item \textbf{D. Kumarapeli} and H. Weerasinghe, ``A hybrid compartmental and neural network model for district-level
+        dengue forecasting in Sri Lanka: forecast skill, spatial heterogeneity and identifiability.'' Target:
+        \textit{Ceylon Journal of Science}.
+  \item \textbf{D. Kumarapeli} and H. Weerasinghe, ``Proxy labels versus observed endpoints: an audit and benchmark of
+        clinical benefit prediction on MSK-CHORD.''
+  \item Extended version of the NSRSIT paper, on measuring privacy and checking LLM output in DataSense v2. Target: ICARC.
+\end{bullets}
+
+\section{Presentations}
+
+\begin{bullets}
+  \item ``Timescale separation and model reduction in operational dengue forecasting,'' oral presentation, ICCMM 2026,
+        University of Colombo, November 2026.
+  \item ``Privacy-preserving automated exploratory data analysis,'' NSRSIT 2026, NSBM Green University.
+\end{bullets}
+
+\section{Research Experience}
+
+\entry
+  {Undergraduate Research, supervised by Ms. Hiruni Weerasinghe}{2026}
+  {NSBM Green University}{Sri Lanka}
+
+\vspace{3pt}{\small\textbf{Dengue forecasting for Sri Lanka}\par}
+\begin{bullets}
+  \item Coupled an eight-state SEI-SEIR host-vector model to an LSTM through a differentiable Runge--Kutta solver,
+        trained end to end on weekly case data from 25 districts.
+  \item Tested the standard fast-mosquito simplification on 28 fitted models: infected mosquitoes outlasted infectious
+        humans by a median factor of 4.04, and the simplified model forecast worse in 25 of 28 runs.
+\end{bullets}
+
+{\small\textbf{Clinical benefit prediction in oncology}\par}
+\begin{bullets}
+  \item Audited a hand-built response label on 24,950 MSK-CHORD patients, after an earlier paper that used it was
+        rejected; the label agreed only moderately with observed six-month benefit (AUC 0.726).
+  \item Traced a text-matching bug that had marked 14,853 untreated samples as pre-treated, and showed that the AUC
+        did not reveal it.
+  \item Benchmarked five model families on observed endpoints with patient-grouped nested cross-validation; boosted trees
+        reached a within-cancer-type AUC of 0.776. Not yet validated outside MSK-CHORD.
+\end{bullets}
+
+\pagebreak
+{\small\textbf{Privacy-preserving data analysis (DataSense)}\par}
+\begin{bullets}
+  \item Designed a pipeline that computes statistics first and passes only those facts, never raw rows, to a local LLM.
+  \item Benchmarked version 2 on 50 OpenML tables, finding 4,644 of 5,421 planted problems, and on Raha's real dirty
+        tables, where 27 of the 35 columns it flagged had wrong cells. It misses typos; privacy attacks are still to be run.
+\end{bullets}
+
+\entry
+  {Independent Research}{2026}
+  {Self-directed studies}{}
+
+\vspace{3pt}{\small\textbf{The legibility tradeoff: what choices reveal about reinforcement-learning parameters}\par}
+\begin{bullets}
+  \item Derived how much information a softmax choice carries about each model parameter; simulations on four tasks showed
+        an interior optimum in all 39 combinations tested, with parameter recovery tracking it (median r = 0.857).
+  \item Tested the prediction on 1,040 human sessions from a public repeat-measures dataset; the result was null, and
+        a power analysis put the sample needed at 15,000 or more participants.
+\end{bullets}
+
+{\small\textbf{Argus: calibration of fused sensor beliefs under failure}
+(\href{https://github.com/Dumee-25/Argus}{github.com/Dumee-25/Argus})\par}
+\begin{bullets}
+  \item Simulated Bayesian fusion of three unreliable sensors and scored it for calibration. Overtrusting one sensor cut
+        the hit rate from 0.378 to 0.055 while stated confidence rose.
+  \item Showed that sensor drift leaves the belief's entropy and confidence unchanged, so it cannot be detected from
+        the belief alone.
+\end{bullets}
+
+\section{Research Coursework}
+
+{\small\textbf{Structural change in Sri Lanka's financial markets after the 2022 crisis} (statistics module, team of 3, 2026)\par}
+\begin{bullets}
+  \item Led the time series, volatility and machine learning work on 2018--2026 stock market, exchange rate,
+        macroeconomic and search data, comparing the periods before and after the March 2022 rupee float.
+  \item Fitted GJR-GARCH models by period: bad news raised stock volatility more than good news after the float
+        (Holm-adjusted p~=~0.0016), with no such effect detected before it; the change between periods was not
+        significant (p~=~0.082).
+  \item Compared one-day-ahead forecasts over 825 test days with Diebold--Mariano tests: XGBoost cut squared error by
+        7.6\% against ARIMA, while an LSTM did worse than ARIMA.
+\end{bullets}
+
+\section{Awards}
+
+\begin{bullets}
+  \item Best Overall Research (session award), NSRSIT 2026.
+  \item Data Storm 7.0, Final Round, Top 10, team Data Drifters, 2026.
+\end{bullets}
+
+\section{Technical Skills}
+
+{\small
+\textbf{Methods:} Bayesian inference, compartmental (ODE) modelling, model calibration, nested cross-validation,
+bootstrap intervals, time series and volatility models (ARIMA, VAR, GARCH), simulation studies, reinforcement-learning models of choice\\
+\textbf{Programming:} Python, SQL, R, TypeScript, JavaScript, Java\\
+\textbf{Libraries:} PyTorch, scikit-learn, XGBoost, LightGBM, NumPy, SciPy, pandas, Polars, OpenDP\\
+\textbf{Tools:} PostgreSQL, Docker, Git, Linux, Ollama, CUDA\\
+\textbf{Spoken:} English (fluent), Sinhala (native)\par}
+
+\end{document}

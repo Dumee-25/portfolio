@@ -11,8 +11,12 @@ export const site = {
   email: 'duminduku.25@gmail.com',
   linkedin: 'https://www.linkedin.com/in/dumindu-kumarapeli-7a4636309',
   github: 'https://github.com/Dumee-25',
-  // Drop your PDF at public/Dumindu-Kumarapeli-CV.pdf and this link resolves.
-  cv: '/Dumindu-Kumarapeli-CV.pdf',
+  // Both PDFs live in public/. The old single-CV URL redirects to the industry
+  // one (public/_redirects).
+  cvs: [
+    { label: 'Industry CV', href: '/Dumindu-Kumarapeli-CV-Industry.pdf' },
+    { label: 'Academic CV', href: '/Dumindu-Kumarapeli-CV-Academic.pdf' },
+  ],
 } as const;
 
 // What I work with — grouped by where each tool fits.
