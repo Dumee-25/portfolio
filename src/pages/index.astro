@@ -70,7 +70,7 @@ const fmtDate = (d: Date) =>
 
       <div class="actions">
         <a class="btn btn--primary" href={`mailto:${site.email}`}>Email me</a>
-        <a class="btn" href={site.cv} download>Download CV</a>
+        {site.cvs.map((cv) => <a class="btn" href={cv.href} download>{cv.label}</a>)}
         <a class="plain" href={site.github} rel="me">GitHub ↗</a>
         <a class="plain" href={site.linkedin} rel="me">LinkedIn ↗</a>
       </div>
@@ -207,7 +207,7 @@ const fmtDate = (d: Date) =>
       </p>
       <div class="actions">
         <a class="btn btn--primary" href={`mailto:${site.email}`}>{site.email}</a>
-        <a class="btn" href={site.cv} download>Download CV</a>
+        {site.cvs.map((cv) => <a class="btn" href={cv.href} download>{cv.label}</a>)}
         <a class="plain" href={site.github} rel="me">GitHub ↗</a>
         <a class="plain" href={site.linkedin} rel="me">LinkedIn ↗</a>
       </div>
